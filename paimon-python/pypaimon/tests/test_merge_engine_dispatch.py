@@ -108,11 +108,12 @@ class PartialUpdateUnsupportedOptionsTest(unittest.TestCase):
 class RemoveRecordOnDeleteEnabledTest(unittest.TestCase):
 
     def test_true_is_enabled(self):
-        self.assertTrue(remove_record_on_delete_enabled(
-            {"partial-update.remove-record-on-delete": "true"}))
+        for value in ("true", "TrUe", True):
+            self.assertTrue(remove_record_on_delete_enabled(
+                {"partial-update.remove-record-on-delete": value}), value)
 
     def test_non_true_values_are_disabled(self):
-        for value in ("yes", "1", "false", ""):
+        for value in ("yes", "1", "false", "", " true", "true ", "  true  "):
             self.assertFalse(remove_record_on_delete_enabled(
                 {"partial-update.remove-record-on-delete": value}), value)
 

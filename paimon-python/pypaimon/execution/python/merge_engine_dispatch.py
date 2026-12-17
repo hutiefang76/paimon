@@ -155,7 +155,9 @@ def remove_record_on_delete_enabled(raw_options: dict) -> bool:
     Shared with the read path's raw-split guard so both sides agree on
     how the option is parsed.
     """
-    return _option_is_truthy(raw_options.get(_REMOVE_RECORD_ON_DELETE_KEY))
+    value = raw_options.get(_REMOVE_RECORD_ON_DELETE_KEY)
+    # Match FileStoreTable.copy and SchemaManager, which do not trim whitespace.
+    return value is not None and str(value).lower() == "true"
 
 
 def _option_is_truthy(raw):
